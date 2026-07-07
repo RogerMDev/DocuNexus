@@ -1,0 +1,56 @@
+=============================================
+ARRANQUE LOCAL (desde la carpeta Backend/)
+=============================================
+
+1) Activar el venv
+   .\.venv\Scripts\activate          (Windows)
+   source .venv/bin/activate         (Linux / Mac)
+
+2) Instalar dependencias
+   python -m pip install --upgrade pip setuptools wheel
+   python -m pip install -r requirements.txt
+
+3) Copiar .env
+   Copiar Backend/.env.example -> Backend/.env y rellenar las variables
+   (DATABASE_URL, JWT_SECRET_KEY, OPENAI_API_KEY, JDOODLE_*)
+
+   Generar un JWT_SECRET_KEY fuerte:
+   python -c "import secrets; print(secrets.token_urlsafe(64))"
+
+4) Aplicar migraciones de BD (Alembic)
+   alembic upgrade head
+
+   Si la BD ya tiene tablas creadas antes de usar Alembic:
+   alembic stamp 0001_initial
+   alembic upgrade head
+
+5) Arrancar servidor
+   uvicorn main:app --reload
+
+
+=============================================
+CREAR UNA NUEVA MIGRACION
+=============================================
+Tras modificar los modelos de SQLAlchemy en DB/conexion/models.py:
+
+   alembic revision --autogenerate -m "descripcion corta"
+   alembic upgrade head
+
+
+=============================================
+SI ALGO FALLA EN LA INSTALACION
+=============================================
+1. Abrir la Command Palette y poner: python: create environment
+2. Crear el .venv
+3. Activar:  .\.venv\Scripts\activate
+4. python -m pip install -r requirements.txt
+5. uvicorn main:app --reload
+
+
+=============================================
+DOCKER
+=============================================
+Desde la raiz del repo:
+   docker compose up --build
+
+El entrypoint aplica migraciones automaticamente con Alembic.

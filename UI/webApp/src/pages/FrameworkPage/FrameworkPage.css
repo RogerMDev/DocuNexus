@@ -1,0 +1,491 @@
+.page-wrapper-with-sidebar {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content-area {
+  margin-left: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 260px);
+}
+
+.dashboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.dashboard-welcome {
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.dashboard-subtitle strong {
+  color: var(--text-main);
+}
+
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.framework-card {
+  background: rgba(30, 41, 59, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.fw-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.fw-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fw-title-group h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.fw-framework-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.framework-color {
+  color: var(--accent-blue);
+}
+
+.library-color {
+  color: #34d399;
+}
+
+.tool-color {
+  color: #f59e0b;
+}
+
+.dashboard-welcome .back-btn {
+  margin-top: 0.75rem;
+}
+
+.fw-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-framework {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.badge-library {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.fw-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.fw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fw-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.btn-primary {
+  flex: 1;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border-radius: 8px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.detail-header {
+  margin-bottom: 1.5rem;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--text-main);
+}
+
+.markdown-doc {
+  background:
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 40%),
+    rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+}
+
+.md-h1 {
+  margin: 0 0 0.9rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #93c5fd;
+}
+
+.md-h2 {
+  margin: 1.8rem 0 0.7rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.md-h3 {
+  margin: 1.2rem 0 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #a5f3fc;
+}
+
+.md-p {
+  margin: 0.65rem 0;
+  color: #dbeafe;
+  line-height: 1.7;
+}
+
+.md-list {
+  margin: 0.65rem 0 1rem 1.3rem;
+  padding: 0;
+  color: #dbeafe;
+}
+
+.md-list li {
+  margin: 0.4rem 0;
+  line-height: 1.65;
+}
+
+.md-inline-code {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: #bae6fd;
+  border-radius: 6px;
+  padding: 0.12rem 0.42rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+.md-code-wrap {
+  margin: 1rem 0 1.2rem;
+}
+
+.md-code-lang {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f172a;
+  background: #7dd3fc;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.md-code {
+  margin: 0;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 0.9rem;
+  overflow-x: auto;
+}
+
+.md-code code {
+  color: #bfdbfe;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.md-link {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-link:hover {
+  color: #bae6fd;
+}
+
+.md-figure {
+  margin: 1rem 0 1.2rem;
+  padding: 0.65rem;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+}
+
+.md-image {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.md-image[src*="pandas_mark.svg"] {
+  max-width: 220px;
+}
+
+.md-image[src*="React-icon.svg"] {
+  max-width: 120px;
+}
+
+.md-image[src*="Icon_dark_background.png"] {
+  max-width: 120px;
+}
+
+.md-image[src*="cdn.simpleicons.org/springboot/6DB33F"] {
+  max-width: 82px;
+}
+
+.md-image[src*="quarkus_icon_rgb_1024px_default.png"] {
+  max-width: 86px;
+}
+
+.md-image[src*="webpack/media/master/logo/icon-square-big.svg"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/django"] {
+  max-width: 90px;
+}
+
+.md-image[src*="cdn.simpleicons.org/angular"] {
+  max-width: 120px;
+}
+
+.md-image[src*="cdn.simpleicons.org/laravel"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/symfony"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/codeigniter"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/yii"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/rubyonrails"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/ruby"] {
+  max-width: 96px;
+}
+
+.md-image[src*="Special:FilePath/Sinatra_logo.png"] {
+  max-width: 96px;
+}
+
+.md-image[src*="hanamirb.org/files/logo.png"] {
+  max-width: 96px;
+}
+
+.md-image[src*="logo_pad.png"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/gin"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/gofiber"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/go"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/ktor"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/jetpackcompose"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/jetbrains"] {
+  max-width: 96px;
+}
+
+.md-image[src*="raw.githubusercontent.com/gofiber/docs/master/static/img/logo.svg"] {
+  max-width: 96px;
+}
+
+.md-image[src*="echo.labstack.com/img/logo-dark.svg"] {
+  max-width: 96px;
+}
+
+.md-image[src*="raw.githubusercontent.com/gobuffalo/buffalo/main/logo.svg"] {
+  max-width: 110px;
+}
+
+.md-image[src*="worldvectorlogo.com/logos/compose-multiplatform.svg"] {
+  max-width: 100px;
+}
+
+.md-image[src*="cdn.simpleicons.org/springboot/6DB33F?kotlin=true"] {
+  max-width: 82px;
+}
+
+.md-image[src*="Jakarta_ee_logo_schooner_color_stacked_default.svg"] {
+  max-width: 128px;
+}
+
+.md-image[src*="cdn.simpleicons.org/dotnet"] {
+  max-width: 96px;
+}
+
+.md-image[src*="objectcomputing.com/download_file/5214"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/fastapi"] {
+  max-width: 96px;
+}
+
+.md-image[src*="cdn.simpleicons.org/flask"] {
+  max-width: 96px;
+}
+
+.md-image[src*="developer.apple.com/assets/elements/icons/swiftui/swiftui-96x96_2x.png"] {
+  max-width: 96px;
+}
+
+.md-image[src*="developer.apple.com/assets/elements/icons/uikit/uikit-96x96_2x.png"] {
+  max-width: 92px;
+}
+
+.md-image[src*="cdn.simpleicons.org/vapor"] {
+  max-width: 96px;
+}
+
+.md-figure figcaption {
+  margin-top: 0.55rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1024px) {
+  .main-content-area {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 2rem 1.25rem;
+  }
+
+  .framework-grid {
+    grid-template-columns: 1fr;
+  }
+}

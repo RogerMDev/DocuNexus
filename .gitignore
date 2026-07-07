@@ -1,0 +1,26 @@
+﻿__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# Env files
+.venv/
+Backend/.venv/
+.env
+.env.*
+!.env.example
+!Backend/.env.example
+Backend/.env
+Backend/.env.*
+
+# Editor
+.vscode/
+.idea/
+
+# Environment variables / secrets
+.env
+*.env

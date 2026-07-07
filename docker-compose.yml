@@ -1,0 +1,56 @@
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: proyecto_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_DB: ${POSTGRES_DB:-proyecto_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"          # Expuesto para conectarte con pgAdmin local
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-proyecto_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./Backend
+    container_name: proyecto_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # TODO: Esto sobreescribe DATABASE_URL para apuntar al contenedor db, no a Neon, lo cambiamos al tenerlo todo terminado
+      DATABASE_URL: postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-admin}@db:5432/${POSTGRES_DB:-proyecto_db}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy  # Espera a que Postgres esté listo
+    networks:
+      - backend_net
+
+  frontend:
+    build: ./UI/webApp
+    container_name: proyecto_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - backend_net
+
+volumes:
+  postgres_data:
+
+networks:
+  backend_net:
+    driver: bridge

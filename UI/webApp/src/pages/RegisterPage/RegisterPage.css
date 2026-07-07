@@ -1,0 +1,227 @@
+.register-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-page-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  position: relative;
+}
+
+.register-box {
+  width: 100%;
+  max-width: 450px; 
+  background-color: #111827;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  animation: boxEnter 0.6s ease-out;
+}
+
+.register-box-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.register-box-logo {
+  height: 60px; 
+  width: auto;
+  display: block;
+  margin: 0 auto 1rem auto;
+}
+
+.register-box-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.register-box-subtext {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.register-form {
+  width: 100%;
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  border-radius: 8px; 
+  transition: border-color 0.2s, box-shadow 0.2s; 
+}
+
+.password-wrapper:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.password-wrapper input {
+  flex: 1; 
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  background-color: transparent; 
+  border: none; 
+}
+
+.password-wrapper input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.password-toggle-btn {
+  position: absolute; 
+  right: 0.75rem; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  background: transparent;
+  border: none;
+  color: var(--text-muted); 
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.password-toggle-btn:hover {
+  color: var(--accent-blue);
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.register-box-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.register-box-footer p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.login-link {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-link:hover {
+  color: var(--accent-purple);
+}
+
+.register-glow {
+  width: 750px; 
+  height: 750px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.08) 40%, transparent 70%);
+  animation: pulseGlowRegister 8s infinite alternate ease-in-out; 
+}
+
+@keyframes pulseGlowRegister {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.4;
+    filter: blur(65px);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0.9;
+    filter: blur(85px);
+  }
+}
+
+@media (max-width: 768px) {
+  .register-page-container {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-box {
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+  }
+  .register-box-title {
+    font-size: 2rem;
+  }
+  .register-box-logo {
+    height: 50px; 
+  }
+}
+
+@media (max-width: 380px) {
+  .register-box {
+    padding: 1.5rem 1.2rem; 
+  }
+  .register-box-title {
+    font-size: 1.75rem; 
+  }
+  .register-box-subtext {
+    font-size: 0.9rem;
+  }
+  .input-group input {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+  .password-wrapper input {
+    padding: 0.6rem 2.5rem 0.6rem 0.8rem; 
+    font-size: 0.95rem;
+  }
+  .password-toggle-btn {
+    right: 0.6rem;
+  }
+}
